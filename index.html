@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGTL Gemstone Identification Report</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#fff;
+        padding:0px;
+    }
+
+    .report{
+        width:1000px;
+        margin:auto;
+        border:1px solid #ddd;
+        background:#fff;
+    }
+
+    /* Header */
+    .top-section{
+        display:flex;
+        justify-content:space-between;
+        padding:30px 40px 20px;
+    }
+
+    .logo-area{
+        display:flex;
+        align-items:center;
+        gap:20px;
+    }
+
+    .logo-circle{
+        width:110px;
+        height:110px;
+        border-radius:50%;
+        border:8px solid #7a2145;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#7a2145;
+        font-size:12px;
+        text-align:center;
+    }
+
+    .brand h1{
+        font-size:90px;
+        line-height:80px;
+        color:#0c2635;
+        font-family: Georgia, serif;
+        font-weight:normal;
+    }
+
+    .brand h2{
+        font-size:28px;
+        font-weight:normal;
+        color:#222;
+    }
+
+    .contact{
+        width:360px;
+        font-size:15px;
+        line-height:1.8;
+        color:#222;
+    }
+
+    .blue-strip{
+        background:#0b5d9b;
+        color:#fff;
+        text-align:center;
+        padding:6px;
+        font-size:16px;
+        letter-spacing:4px;
+        margin:0 40px;
+    }
+
+    .blue-strip-2{
+        background:#0b5d9b;
+        color:#fff;
+        text-align:center;
+        padding:6px;
+        font-size:15px;
+        margin:0 40px;
+        border-top:1px solid #fff;
+    }
+
+    .info-bar{
+        background:#0b5d9b;
+        color:#fff;
+        display:flex;
+        justify-content:space-between;
+        padding:8px 20px;
+        margin:0 40px;
+        font-size:14px;
+    }
+
+    .report-title{
+        text-align:center;
+        margin-top:18px;
+    }
+
+    .report-title h2{
+        color:#b5002d;
+        font-size:28px;
+        font-family: Georgia, serif;
+    }
+
+    .report-title p{
+        font-size:14px;
+        margin-top:4px;
+        line-height:1.5;
+    }
+
+    .stone-name{
+        text-align:center;
+        margin:18px 0;
+        color:#b5002d;
+        font-size:24px;
+        font-weight:bold;
+        text-decoration:underline;
+    }
+
+    .middle-section{
+        display:flex;
+        justify-content:space-between;
+        padding:0 60px;
+    }
+
+    .details{
+        width:65%;
+    }
+
+    .details table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    .details td{
+        padding:8px 0;
+        font-size:16px;
+        vertical-align:top;
+    }
+
+    .details td:first-child{
+        width:170px;
+    }
+
+    /* .weight-box{
+        border:2px solid #4a6ca8;
+        padding:4px 8px;
+        display:inline-block;
+    } */
+
+    .photo-area{
+        width:180px;
+        display:flex;
+        align-items:flex-end;
+        justify-content:center;
+        flex-direction:column;
+        /* border:2px solid red; */
+    }
+
+    /* .gem-photo{
+
+        width:90px;
+        height:60px;
+        border-radius:50%;
+        background:#2f78b7;
+    } */
+     .gem-photo{
+    width:90px;
+    height:60px;
+    border-radius:50%;
+    overflow:hidden;
+    background:none;
+}
+
+.gem-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+    .photo-text{
+        writing-mode:vertical-rl;
+        font-size:12px;
+        margin-top:10px;
+    }
+
+    .signature-section{
+        display:flex;
+        justify-content:space-between;
+        padding:40px 60px;
+        align-items:flex-start;
+    }
+
+    .qr{
+        width:90px;
+        height:90px;
+        border:4px solid #333;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:12px;
+    }
+
+    .sign{
+        text-align:center;
+        width:300px;
+    }
+
+    .sign h3{
+        font-family:Georgia, serif;
+        font-size:18px;
+        font-weight:normal;
+        margin-bottom:30px;
+    }
+
+    .sign-line{
+        border-top:1px solid #000;
+        margin-bottom:10px;
+    }
+
+    .sign p{
+        font-size:15px;
+        line-height:1.6;
+    }
+
+    .bottom-box{
+        margin:0 40px 30px;
+        border:1px solid #bfbfbf;
+        display:flex;
+    }
+
+    .left-box{
+        width:60%;
+        border-right:1px solid #bfbfbf;
+    }
+
+    .left-header{
+        background:#0b5d9b;
+        height:12px;
+    }
+
+    .left-content{
+        padding:15px;
+        font-size:16px;
+    }
+
+    .checks{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:12px;
+        margin-top:12px;
+    }
+
+    .right-box{
+        width:40%;
+    }
+
+    .right-header{
+        background:#0b5d9b;
+        height:12px;
+    }
+
+    .right-content{
+        font-size:16px;
+    }
+
+    .right-content div{
+        border-bottom:1px solid #bfbfbf;
+        padding:10px;
+    }
+
+
+
+    /* ===== RATNA SETH HEADER ===== */
+
+.rs-header{
+    height:100px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 50px;
+    /* border-bottom:1px solid #eee; */
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+}
+
+.rs-logo img{
+    height:70px;
+    width:auto;
+    display:block;
+}
+
+.rs-nav{
+    display:flex;
+    align-items:center;
+    gap:45px;
+}
+
+.rs-nav a{
+    text-decoration:none;
+    color:#1f2a37;
+    font-size:14px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    position:relative;
+    transition:0.3s ease;
+}
+
+.rs-nav a:hover{
+    color:#c89b2b;
+}
+
+.rs-nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    width:0;
+    height:2px;
+    background:#c89b2b;
+    transition:0.3s ease;
+}
+
+.rs-nav a:hover::after,
+.rs-nav a.active::after{
+    width:100%;
+}
+
+.rs-nav a.active{
+    color:#c89b2b;
+}
+
+/* .rs-nav a.active{
+    color:#c89b2b;
+}
+
+.rs-nav a.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    width:100%;
+    height:2px;
+    background:#c89b2b;
+} */
+
+.rs-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.cart-icon{
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:#f5ca65;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    font-size:24px;
+    color:#fff;
+}
+
+.cart-icon span{
+    position:absolute;
+    top:2px;
+    right:4px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#fff;
+    color:#c89b2b;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.login-link{
+    text-decoration:none;
+    color:#1f2a37;
+    font-size:14px;
+    text-transform:uppercase;
+}
+/* ===== RATNA SETH FOOTER ===== */
+
+.rs-footer{
+    background:#092143;
+    color:#fff;
+    margin-top:40px;
+}
+
+.rs-features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+.rs-feature{
+    padding:25px;
+}
+
+.rs-feature h4{
+    margin-top:10px;
+}
+
+.rs-footer-main{
+    display:grid;
+    grid-template-columns:1fr 1fr 2fr;
+    gap:40px;
+    padding:40px;
+}
+
+.rs-footer h3{
+    margin-bottom:15px;
+}
+
+.rs-footer ul{
+    list-style:none;
+}
+
+.rs-footer li{
+    margin-bottom:10px;
+}
+
+.rs-footer a{
+    color:#ddd;
+    text-decoration:none;
+}
+
+.rs-address{
+    line-height:1.8;
+}
+
+.rs-bottom{
+    border-top:1px solid #333;
+    text-align:center;
+    padding:15px;
+    color:#bbb;
+}
+
+@media(max-width:768px){
+
+    .rs-header{
+        flex-direction:column;
+        gap:15px;
+    }
+     .rs-header{
+        height:auto;
+    }
+
+    .rs-nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .rs-footer-main{
+        grid-template-columns:1fr;
+    }
+
+    .rs-features{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media print {
+
+    .rs-topbar,
+    .rs-header,
+    .rs-footer {
+        display: none !important;
+    }
+
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    .report {
+        width: 100% !important;
+        border: none !important;
+        margin: 0 auto !important;
+    }
+
+}
+</style>
+</head>
+<body>
+
+ <header class="rs-header">
+    <div class="rs-logo">
+        <img src="https://ratnaseth.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-13-at-10.46.25-AM.jpeg" alt="Ratnaseth">
+    </div>
+
+    <nav class="rs-nav">
+        <a href="#">HOME</a>
+        <a href="#">SHOP BY GEMSTONE</a>
+        <a href="#">ABOUT US</a>
+        <a href="#">CONTACT US</a>
+    </nav>
+
+    <div class="rs-right">
+        <div class="cart-icon">
+            🛒
+            <span>0</span>
+        </div>
+
+        <a href="#" class="login-link">LOGIN / REGISTER</a>
+    </div>
+</header>
+<div class="report">
+
+    <div class="top-section">
+
+        <div class="logo-area">
+            <div class="logo-circle">
+                ATHARV GEM<br>TESTING LAB
+            </div>
+
+            <div class="brand">
+                <h1>AGTL</h1>
+                <h2>Atharv Gem Testing Lab</h2>
+            </div>
+        </div>
+
+        <div class="contact">
+            <div>📍 1st Floor, H-29, Marwari Road, Chintaman Chowk, Old City, Bhopal (M.P.), India - 462001</div>
+            <div>🌐 www.atharvgtl.com</div>
+            <div>☎ +91 7223072525</div>
+            <div>✉ atharvgtl@gmail.com</div>
+        </div>
+
+    </div>
+
+    <div class="blue-strip">
+        Registered as MSME, Government of India
+    </div>
+
+    <div class="blue-strip-2">
+        Certified Gem Testing Laboratory By International Standard Organization (ISO: 9001-2015)
+    </div>
+
+    <div class="info-bar">
+        <span>Report No: AGTL/01/12/40537</span>
+        <span>Testing Category: Stone Identification</span>
+        <span>Date: 06/10/2025</span>
+    </div>
+
+    <div class="report-title">
+        <h2>GEMSTONE IDENTIFICATION REPORT</h2>
+        <p>
+            This information contained in this report reflects the results obtained at the time of issue.<br>
+            To the best of our knowledge and ability, the specimen submitted for examination is identified as:
+        </p>
+    </div>
+
+    <div class="stone-name">
+        Natural Sapphire
+    </div>
+
+    <div class="middle-section">
+
+        <div class="details">
+
+            <table>
+                <tr>
+                    <td>Weight:</td>
+                    <td><span class="weight-box">4.10 carats</span></td>
+                </tr>
+
+                <tr>
+                    <td>Color:</td>
+                    <td>Blue</td>
+                </tr>
+
+                <tr>
+                    <td>Description:</td>
+                    <td>Unmounted</td>
+                </tr>
+
+                <tr>
+                    <td>Shape / Cut:</td>
+                    <td>Oval / Mixed</td>
+                </tr>
+
+                <tr>
+                    <td>Measurements:</td>
+                    <td>11.96 X 9.62 X 3.58mm (Approx.)</td>
+                </tr>
+
+                <tr>
+                    <td>Optic Character:</td>
+                    <td>DR</td>
+                </tr>
+
+                <tr>
+                    <td>Specific Gravity:</td>
+                    <td>3.98-4.00 (Approx.)</td>
+                </tr>
+
+                <tr>
+                    <td>Refractive Index:</td>
+                    <td>1.762-1.770</td>
+                </tr>
+
+                <tr>
+                    <td>Magnification:</td>
+                    <td>Natural Inclusions Observed</td>
+                </tr>
+
+                <tr>
+                    <td>Species / Group:</td>
+                    <td>Corundum</td>
+                </tr>
+
+                <tr>
+                    <td>Comment:</td>
+                    <td style="color:#b5002d;">Trade Name “ Neelam ”</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <div class="photo-area">
+            <div class="gem-photo">
+                <img src="img.png" alt="">
+            </div>
+            <div class="photo-text">Photograph Approx.</div>
+        </div>
+
+    </div>
+
+    <div class="signature-section">
+
+        <div class="qr">
+            <img src="QR.png" alt="QR Code" style="width:80%; height:80%;">
+        </div>
+
+        <div class="sign">
+            <h3>FOR ATHARV GEM TESTING LAB</h3>
+
+            <div class="sign-line"></div>
+
+            <p><strong>Atharv Verma</strong></p>
+            <p>(Colored Stone Graduate, IGI)</p>
+            <p>(GAKA, FDR)</p>
+        </div>
+
+    </div>
+
+    <div class="bottom-box">
+
+        <div class="left-box">
+
+            <div class="left-header"></div>
+
+            <div class="left-content">
+                Test carried out for confirmation:
+
+                <div class="checks">
+                    <div>R.I. ☑</div>
+                    <div>S.G. ☑</div>
+                    <div>Magnification ☑</div>
+                    <div>U.V. Fluorescence ☑</div>
+                    <div>Optic Character ☑</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right-box">
+
+            <div class="right-header"></div>
+
+            <div class="right-content">
+                <div>Issued to:</div>
+                <div>Log on to: www.atharvgtl.com to verify this report.</div>
+                <div>Please refer the back side for Terms & Conditions.</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer class="rs-footer">
+
+    <div class="rs-features">
+
+        <div class="rs-feature">
+            🚚
+            <h4>Free Shipping</h4>
+        </div>
+
+        <div class="rs-feature">
+            📞
+            <h4>24/7 Support</h4>
+        </div>
+
+        <div class="rs-feature">
+            💳
+            <h4>Online Payment</h4>
+        </div>
+
+        <div class="rs-feature">
+            ⚡
+            <h4>Fast Delivery</h4>
+        </div>
+
+    </div>
+
+    <div class="rs-footer-main">
+
+        <div>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Return Policy</a></li>
+                <li><a href="#">Disclaimer</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Main Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Shop</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Balaji Gems Bhopal</h3>
+
+            <div class="rs-address">
+                Shop 1: H.No. 29, Marwari Road,
+                Chintaman Chowk, Old City,
+                Bhopal (M.P.) – 462001
+                <br><br>
+
+                Shop 2: Shop No. 31,
+                New Market, Bhopal (M.P.) – 462003
+            </div>
+        </div>
+
+    </div>
+
+    <div class="rs-bottom">
+        © 2025 Ratna Seth. Designed by <a href="https://www.skyinfogroup.com" target="_blank">SkyInfoGroup</a>
+    </div>
+
+</footer>
+</body>
+</html>
